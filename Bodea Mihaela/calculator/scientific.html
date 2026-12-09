@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="scientific.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <img class="unicorn" src="unicorn.svg" alt="" />
+
+    <div class="calculator">
+
+      <nav class="mode-tabs">
+        <a class="mode-tab" href="index.html">Basic</a>
+        <a class="mode-tab is-active" href="scientific.html" aria-current="page">Scientific</a>
+      </nav>
+
+      <div class="display-wrapper">
+        <div class="indicators">
+          <span id="ind-angle">DEG</span>
+          <span id="ind-inv">INV</span>
+          <span id="ind-mem">M</span>
+        </div>
+        <div id="expression"></div>
+        <div id="display">0</div>
+      </div>
+
+      <div class="chips" id="chips"></div>
+      <div class="buttons" id="keypad"></div>
+
+    </div>
+
+    <section class="history" id="history">
+      <div class="history-head">
+        <span>History</span>
+        <button class="history-clear" id="history-clear" type="button">Clear</button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+  </div><!-- /.page-wrapper -->
+
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;"></canvas>
+  <script src="confetti.js"></script>
+  <script src="glitter.js"></script>
+  <script src="format.js"></script>
+  <script src="evaluator.js"></script>
+  <script src="keypad.js"></script>
+  <script src="scientific.js"></script>
+  <script src="cats.js"></script>
+</body>
+</html>
