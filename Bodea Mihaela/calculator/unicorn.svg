@@ -1,0 +1,61 @@
+<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hornGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe4f3"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="tailGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="108" cy="68" rx="18" ry="30" fill="#ff85c2" opacity="0.7" transform="rotate(-20 108 68)"/>
+  <ellipse cx="118" cy="62" rx="12" ry="24" fill="#c084fc" opacity="0.6" transform="rotate(-10 118 62)"/>
+  <ellipse cx="100" cy="72" rx="10" ry="22" fill="#fb923c" opacity="0.5" transform="rotate(-30 100 72)"/>
+
+  <ellipse cx="100" cy="108" rx="46" ry="30" fill="#fce7f3"/>
+  <ellipse cx="130" cy="82" rx="16" ry="24" fill="#fce7f3" transform="rotate(20 130 82)"/>
+  <ellipse cx="143" cy="62" rx="22" ry="18" fill="#fce7f3"/>
+
+  <polygon points="152,46 160,30 162,48" fill="#f9a8d4"/>
+  <polygon points="154,47 160,34 161,48" fill="#fbcfe8"/>
+
+  <polygon points="162,44 170,10 174,44" fill="url(#hornGrad)" transform="rotate(12 170 30)"/>
+  <line x1="164" y1="43" x2="171" y2="15" stroke="#fff" stroke-width="1" stroke-opacity="0.6" transform="rotate(12 170 30)"/>
+
+  <ellipse cx="150" cy="62" rx="5" ry="5.5" fill="url(#eyeGrad)"/>
+  <ellipse cx="151" cy="60" rx="2" ry="2" fill="#fff" opacity="0.6"/>
+  <line x1="146" y1="58" x2="143" y2="54" stroke="#831843" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="149" y1="57" x2="148" y2="53" stroke="#831843" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="152" y1="57" x2="153" y2="53" stroke="#831843" stroke-width="1.2" stroke-linecap="round"/>
+
+  <ellipse cx="161" cy="68" rx="2.5" ry="1.5" fill="#f9a8d4"/>
+  <path d="M157,72 Q162,76 167,72" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round"/>
+
+  <rect x="68"  y="130" width="12" height="26" rx="6" fill="#fce7f3"/>
+  <rect x="86"  y="132" width="12" height="24" rx="6" fill="#fce7f3"/>
+  <rect x="104" y="132" width="12" height="24" rx="6" fill="#fce7f3"/>
+  <rect x="122" y="130" width="12" height="26" rx="6" fill="#fce7f3"/>
+
+  <rect x="68"  y="152" width="12" height="8" rx="4" fill="#f9a8d4"/>
+  <rect x="86"  y="152" width="12" height="8" rx="4" fill="#f9a8d4"/>
+  <rect x="104" y="152" width="12" height="8" rx="4" fill="#f9a8d4"/>
+  <rect x="122" y="152" width="12" height="8" rx="4" fill="#f9a8d4"/>
+
+  <path d="M56,100 Q28,118 32,140 Q36,158 52,150 Q40,138 46,122 Q52,108 68,112" fill="url(#tailGrad)" opacity="0.85"/>
+
+  <path d="M88,98 Q62,70 48,78 Q66,88 80,108 Z" fill="#f9a8d4" opacity="0.7"/>
+  <path d="M88,98 Q58,80 50,92 Q68,96 82,110 Z" fill="#fbcfe8" opacity="0.6"/>
+
+  <ellipse cx="158" cy="69" rx="6" ry="4" fill="#fda4af" opacity="0.45"/>
+
+  <text x="30"  y="52" font-size="13" fill="#f472b6" opacity="0.9">✦</text>
+  <text x="168" y="96" font-size="10" fill="#c084fc" opacity="0.8">✦</text>
+  <text x="48"  y="76" font-size="8"  fill="#fb923c" opacity="0.7">✦</text>
+</svg>

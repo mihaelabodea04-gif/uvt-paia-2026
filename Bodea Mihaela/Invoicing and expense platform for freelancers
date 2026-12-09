@@ -1,0 +1,168 @@
+# Invoicing and Expense Platform for Freelancers
+
+## 1. Project Overview
+
+A web platform tailored for freelancers and independent contractors to manage client billing, track business expenses, automate recurring invoices, extract receipt data via OCR, handle multiple currencies, generate tax-ready financial summaries, and grant secure read-only access to an accountant.
+
+### Core Goals
+- **Simplify billing:** Create, send, and track one-off and recurring invoices with PDF export.
+- **Automate expense capture:** Upload receipt photos/PDFs and extract vendor, date, amount, and tax via OCR.
+- **Support international work:** Issue invoices and log expenses in multiple currencies with conversion to a base reporting currency.
+- **Stay tax-ready:** Generate periodic income, expense, and VAT/tax summaries.
+- **Collaborate safely:** Invite accountants with strict read-only permissions to view and export records.
+
+---
+
+## 2. User Roles & Permissions
+
+| Role | Capabilities |
+| :--- | :--- |
+| **Freelancer (Owner)** | Full access: manage profile, clients, invoices, recurring schedules, expenses, OCR reviews, tax settings, and accountant invites. |
+| **Accountant (Read-Only)** | View-only access to invoices, expenses, receipts, multi-currency conversions, and tax summaries; can download/export reports (CSV/PDF) without modifying records. |
+| **Client (Optional Portal)** | View and download shared invoices via a secure tokenized link (no full account required for MVP). |
+
+---
+
+## 3. Core Functional Modules
+
+### 3.1 Authentication & Business Profile
+- User registration, login, and password reset.
+- Freelancer business details (legal name, tax/VAT ID, address, bank/IBAN details, logo).
+- Base reporting currency selection and fiscal year settings.
+
+### 3.2 Client Management
+- CRUD operations for clients (name, contact email, billing address, tax ID, preferred currency, payment terms).
+- Per-client invoice history and total billed/outstanding summary.
+
+### 3.3 Invoicing & Recurring Billing
+- **Invoice builder:** Line items (description, quantity, unit price, tax rate), discounts, notes, due dates, and auto-incrementing invoice numbers.
+- **Invoice lifecycle:** `Draft` -> `Sent` -> `Paid` / `Overdue` / `Cancelled`.
+- **PDF generation:** Downloadable and email-ready invoice PDFs.
+- **Recurring invoices:** Configurable schedules (weekly, monthly, quarterly, yearly), start/end dates, and automated background job generation.
+
+### 3.4 Expense Tracking & Receipt OCR
+- Manual expense entry (date, vendor, category, amount, currency, tax, deductible flag, notes).
+- **Receipt upload & OCR pipeline:**
+  - Upload receipt image (`JPG`, `PNG`) or `PDF`.
+  - Asynchronous OCR extraction for vendor name, transaction date, total amount, currency, and tax.
+  - Review & confirm screen so the freelancer can verify or correct extracted fields before saving.
+
+### 3.5 Multi-Currency Support
+- Assign a default currency per workspace and per client/invoice/expense.
+- Fetch and store daily/transaction-date exchange rates.
+- Display both original transaction currency and converted base-currency amounts for accurate reporting.
+
+### 3.6 Tax Summaries & Reporting
+- Dashboard KPIs: total revenue, total expenses, net profit, unpaid/overdue invoices.
+- Filterable tax summaries by month, quarter, or fiscal year:
+  - Gross income vs. deductible expenses.
+  - Collected vs. paid VAT/sales tax breakdown.
+- Export reports in `CSV` and `PDF` formats.
+
+### 3.7 Accountant Collaboration
+- Invite an accountant via email with an expiration or revocable access link/account.
+- Enforce read-only authorization middleware on all accountant endpoints.
+- Activity/audit log tracking key actions (invoice created/sent, expense approved, accountant access granted/revoked).
+
+---
+
+## 4. Suggested Architecture & Tech Stack
+
+- **Frontend:** React / Next.js or Vue (responsive dashboard, invoice preview, receipt uploader, charts).
+- **Backend API:** Node.js (Express / NestJS) or Python (FastAPI / Django).
+- **Database:** PostgreSQL (relational integrity for financial records and currency precision using `DECIMAL` types).
+- **File Storage:** Local object storage / S3-compatible bucket for receipt uploads and generated invoice PDFs.
+- **Background Jobs & Scheduler:** BullMQ / Celery / Cron worker for recurring invoice generation, overdue checks, and OCR processing.
+- **OCR Engine:** Tesseract OCR or a cloud/vision API (with a clean adapter interface so providers can be swapped).
+
+---
+
+## 5. High-Level Data Model
+
+- **`users`**: `id`, `email`, `password_hash`, `full_name`, `created_at`
+- **`workspaces`**: `id`, `owner_id`, `business_name`, `tax_id`, `address`, `base_currency`, `fiscal_year_start`
+- **`workspace_members`**: `id`, `workspace_id`, `user_id`, `role` (`owner` | `accountant`), `invited_at`, `revoked_at`
+- **`clients`**: `id`, `workspace_id`, `name`, `email`, `tax_id`, `billing_address`, `default_currency`
+- **`invoices`**: `id`, `workspace_id`, `client_id`, `invoice_number`, `status`, `issue_date`, `due_date`, `currency`, `exchange_rate`, `subtotal`, `tax_total`, `total`, `base_currency_total`, `pdf_url`
+- **`invoice_items`**: `id`, `invoice_id`, `description`, `quantity`, `unit_price`, `tax_rate`, `line_total`
+- **`recurring_schedules`**: `id`, `workspace_id`, `client_id`, `frequency`, `next_run_date`, `end_date`, `template_payload`, `is_active`
+- **`expenses`**: `id`, `workspace_id`, `vendor`, `category`, `expense_date`, `currency`, `exchange_rate`, `amount`, `tax_amount`, `base_currency_amount`, `is_deductible`, `receipt_id`
+- **`receipts`**: `id`, `workspace_id`, `file_url`, `ocr_status` (`pending` | `completed` | `failed`), `raw_ocr_text`, `extracted_fields_json`
+- **`exchange_rates`**: `id`, `base_currency`, `target_currency`, `rate`, `rate_date`
+
+---
+
+## 6. API Endpoint Structure (REST)
+
+- **Auth & Workspace:**
+  - `POST /api/auth/register`, `POST /api/auth/login`
+  - `GET /api/workspace`, `PATCH /api/workspace`
+- **Clients:**
+  - `GET /api/clients`, `POST /api/clients`, `PATCH /api/clients/:id`, `DELETE /api/clients/:id`
+- **Invoices & Recurring:**
+  - `GET /api/invoices`, `POST /api/invoices`, `GET /api/invoices/:id`, `PATCH /api/invoices/:id`
+  - `POST /api/invoices/:id/send`, `POST /api/invoices/:id/mark-paid`, `GET /api/invoices/:id/pdf`
+  - `GET /api/recurring-invoices`, `POST /api/recurring-invoices`, `PATCH /api/recurring-invoices/:id`
+- **Expenses & OCR:**
+  - `GET /api/expenses`, `POST /api/expenses`, `PATCH /api/expenses/:id`, `DELETE /api/expenses/:id`
+  - `POST /api/receipts/upload`, `GET /api/receipts/:id`
+- **Reports & Multi-Currency:**
+  - `GET /api/reports/tax-summary?from=...&to=...`
+  - `GET /api/reports/export?format=csv|pdf`
+  - `GET /api/currencies/rates`
+- **Accountant Access:**
+  - `GET /api/members`, `POST /api/members/invite-accountant`, `DELETE /api/members/:id`
+
+---
+
+## 7. Proposed Folder Structure
+
+```text
+invoicing-expense-platform/
+├── README.md
+├── docs/
+│   ├── architecture.md
+│   ├── database-schema.md
+│   └── api-spec.md
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       │   ├── invoices/
+│       │   ├── expenses/
+│       │   ├── receipts/
+│       │   └── reports/
+│       ├── pages/
+│       ├── services/
+│       ├── hooks/
+│       └── utils/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/        # Auth, RBAC (owner vs. accountant read-only)
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── clients/
+│   │   │   ├── invoices/
+│   │   │   ├── recurring/
+│   │   │   ├── expenses/
+│   │   │   ├── ocr/
+│   │   │   ├── currency/
+│   │   │   └── reports/
+│   │   ├── workers/           # Recurring invoice cron & async OCR jobs
+│   │   └── utils/
+│   ├── migrations/
+│   └── tests/
+├── docker-compose.yml
+└── .env.example
+```
+
+---
+
+## 8. Implementation Milestones
+
+1. **Phase 1 — Foundation & Auth:** Project setup, database schema, authentication, workspace profile, and client CRUD.
+2. **Phase 2 — Core Invoicing & Expenses:** Invoice creation, status transitions, PDF generation, and manual expense tracking.
+3. **Phase 3 — Automation & Intelligence:** Recurring invoice scheduler, receipt file upload, and OCR field extraction with user review.
+4. **Phase 4 — Multi-Currency & Tax Reporting:** Exchange rate integration, converted base-currency totals, quarterly/annual tax summaries, and CSV/PDF exports.
+5. **Phase 5 — Accountant Role & Testing:** Read-only RBAC enforcement, accountant invite flow, end-to-end tests, and deployment setup.
